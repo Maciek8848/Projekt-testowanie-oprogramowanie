@@ -8,7 +8,9 @@ def setup():
     yield
     db.remove()
     print("Cleanup")
-    
+
+statusCode = db.statusCode
+
 def test_create():
     db.user.create("jan", "123")
     db.paper.create(1, "Mój papier")
@@ -25,7 +27,7 @@ def test_create_wrong_paper():
 
     result = db.review.create(999, 1, "Recenzja")
 
-    assert result[1] == db.review.statusCode.NOT_EXIST
+    assert result[1] == statusCode.NOT_EXIST
 
 
 def test_create_wrong_author():
@@ -34,7 +36,7 @@ def test_create_wrong_author():
 
     result = db.review.create(1, 999, "Recenzja")
 
-    assert result[1] == db.review.statusCode.NOT_EXIST
+    assert result[1] == statusCode.NOT_EXIST
 
 
 def test_create_multiple():
@@ -50,8 +52,10 @@ def test_create_multiple():
     "ids, content, paper_id, autor_id, exp",
     [
         (None, False, False, False, [(1,),(2,)]),
-        #([1], True, True, True, [(1,"ggg",2,1)]),
-        (None, False, False, False, [(1,),(2,)]),
+        (None, True, True, True, [(1,"ggg",1,2),(2,"yyy",2,2)]),
+        (None, False, True, False, [(1,1),(2,2)]),
+        ([4], True, True, True, []),
+        ([1,6], True, True, True, [(1,"ggg",1,2)]),
     ]
 )
 def test_read(ids, content, paper_id, autor_id, exp):
@@ -67,9 +71,6 @@ def test_read(ids, content, paper_id, autor_id, exp):
 
 def test_delete():
     assert 1 == 1
-
-statusCode = db._admin.statusCode
-
 
 @pytest.fixture
 def upd_db():

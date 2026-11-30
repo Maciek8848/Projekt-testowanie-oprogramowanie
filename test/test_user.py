@@ -31,7 +31,7 @@ def test_create_duplicate():
     db.user.create("jan", "123")
     result = db.user.create("jan", "456")
 
-    assert result[1] == db.user.statusCode.EXIST
+    assert result[1] == db.statusCode.EXIST
 
 @pytest.mark.parametrize(
     "ids, login, name, exp",
@@ -56,9 +56,6 @@ def test_delete():
 def test_update():
     assert 1 == 1
 
-statusCode = db._admin.statusCode
-
-
 @pytest.fixture
 def upd_db():
     db.user.create("jan", "haslo1")
@@ -73,19 +70,19 @@ def upd_db():
     ({}, ("jan", "jan")),
 ])
 def test_update(upd_db, kwargs, expected):
-    assert upd_db.update(1, **kwargs) == statusCode.SUCCESS
+    assert upd_db.update(1, **kwargs) == db.statusCode.SUCCESS
     assert upd_db.read() == [(1, *expected), (2, "anna", "anna")]
 
 
 def test_update_password(upd_db):
     upd_db.update(1, newPassword="nowe")
-    assert upd_db.verify("jan", "nowe") == (True, statusCode.SUCCESS)
-    assert upd_db.verify("jan", "haslo1") == (False, statusCode.SUCCESS)
+    assert upd_db.verify("jan", "nowe") == (True, db.statusCode.SUCCESS)
+    assert upd_db.verify("jan", "haslo1") == (False, db.statusCode.SUCCESS)
 
 
 @pytest.mark.parametrize("id, kwargs, code", [
-    (999, {"newName": "x"}, statusCode.NOT_EXIST),
-    (1, {"newLogin": "anna"}, statusCode.EXIST),
+    (999, {"newName": "x"}, db.statusCode.NOT_EXIST),
+    (1, {"newLogin": "anna"}, db.statusCode.EXIST),
 ])
 def test_update_fail(upd_db, id, kwargs, code):
     assert upd_db.update(id, **kwargs) == code
