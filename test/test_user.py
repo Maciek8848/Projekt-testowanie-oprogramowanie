@@ -26,7 +26,8 @@ def test_create(a,b, expected):
     [
         ([1,3], True, False, [(1,"a"),(3,"c")]),
         ([1,4], True, False, [(1,"a")]),
-        (None, False, False, [])
+        (None, False, False, [(1,), (2,), (3,)]),
+        ([1,2], False, True, [(1, 'aa'), (2, 'b')]),
     ]
 )
 def test_read(ids, login, name, exp):

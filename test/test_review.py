@@ -21,8 +21,24 @@ def setup():
 def test_create(a,b, expected):
     assert 1 == 1
 
-def test_read():
-    assert 1 == 1
+@pytest.mark.parametrize(
+    "ids, content, paper_id, autor_id, exp",
+    [
+        (None, False, False, False, [(1,),(2,)]),
+        #([1], True, True, True, [(1,"ggg",2,1)]),
+        (None, False, False, False, [(1,),(2,)]),
+    ]
+)
+def test_read(ids, content, paper_id, autor_id, exp):
+    db.user.create("a", "a") # 1
+    db.user.create("b", "b") # 2
+    db.paper.create(1, "aa") # 1
+    db.paper.create(2, "bb") # 2
+    db.review.create(1,2, "ggg")
+    db.review.create(2,2, "yyy")
+    a = db.review.read(ids, content, paper_id, autor_id)
+    assert a == exp
+
 
 def test_delete():
     assert 1 == 1

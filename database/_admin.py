@@ -122,7 +122,8 @@ def read(table:str, ids:list[int] | None, colm:list[str]) -> list:
     conn = sqlite3.connect(databaseName)
     cursor = conn.cursor()
 
-    query = f"SELECT id, {','.join(colm)} FROM {table}"
+    colm = ["id"]+colm
+    query = f"SELECT {','.join(colm)} FROM {table}"
     if ids is not None:
         query += f" WHERE id in ({','.join(find)})" # id jak narazie zostaje dla table
 
