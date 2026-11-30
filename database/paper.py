@@ -32,7 +32,7 @@ def update(id:int, newContent:str=None, newAutorId:int=None) -> statusCode:
 
     if len(values) == 0: return statusCode.SUCCESS
 
-    return _admin.update("user", id, updates, values)
+    return _admin.update("paper", id, updates, values)
 
 def readOf(autor_id:int|None=None) -> list[int]:
     where = "1"
