@@ -53,9 +53,6 @@ def test_read(ids, login, name, exp):
 def test_delete():
     assert 1 == 1
 
-def test_update():
-    assert 1 == 1
-
 @pytest.fixture
 def upd_db():
     db.user.create("jan", "haslo1")
