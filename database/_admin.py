@@ -67,7 +67,7 @@ def create(table:str, colm:list, val:list):
     newId = 0
     try:
         conn.execute("PRAGMA foreign_keys = ON")
-        query = f"INSERT INTO {table} ({','.join(colm)}) VALUES ({','.join(["?"]*len(colm))})"
+        query = f"INSERT INTO {table} ({','.join(colm)}) VALUES ({','.join(['?']*len(colm))})"
         cursor.execute(query, val)
         newId = cursor.lastrowid
         conn.commit()
