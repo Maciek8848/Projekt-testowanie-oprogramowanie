@@ -83,17 +83,17 @@ def upd_db():
     return db.review
 
 
-# read() zwraca: (id, content, id_autor, id_paper)
+# read() zwraca: (id, content, id_paper, id_autor)
 @pytest.mark.parametrize("kwargs, expected", [
-    ({"newContent": "nowa"}, ("nowa", 2, 1)),
+    ({"newContent": "nowa"}, ("nowa", 1, 2)),
     ({"newPaperId": 2}, ("dobra", 2, 2)),
     ({"newAutorId": 1}, ("dobra", 1, 1)),
-    ({"newContent": "nowa", "newPaperId": 2, "newAutorId": 1}, ("nowa", 1, 2)),
-    ({}, ("dobra", 2, 1)),
+    ({"newContent": "nowa", "newPaperId": 2, "newAutorId": 1}, ("nowa", 2, 1)),
+    ({}, ("dobra", 1, 2)),
 ])
 def test_update(upd_db, kwargs, expected):
     assert upd_db.update(1, **kwargs) == statusCode.SUCCESS
-    assert upd_db.read() == [(1, *expected), (2, "inna", 1, 2)]
+    assert upd_db.read() == [(1, *expected), (2, "inna", 2, 1)]
 
 
 def test_update_not_existing(upd_db):
