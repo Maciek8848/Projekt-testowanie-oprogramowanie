@@ -12,8 +12,8 @@ def create(paper_id:int, autor_id:int, content:str) -> tuple[int, statusCode]:
 def read(ids:list[int]|None=None, content:bool=True, paper_id:bool=True, autor_id:bool=True) -> list:
     colm=[]
     if(content): colm.append("content")
-    if(autor_id): colm.append("id_autor")
     if(paper_id): colm.append("id_paper")
+    if(autor_id): colm.append("id_autor")
     return _admin.read("review", ids, colm)
 
 def delete(id:int) -> statusCode:

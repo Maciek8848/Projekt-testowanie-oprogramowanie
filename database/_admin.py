@@ -67,7 +67,7 @@ def create(table:str, colm:list, val:list):
     newId = 0
     try:
         conn.execute("PRAGMA foreign_keys = ON")
-        query = f"INSERT INTO {table} ({','.join(colm)}) VALUES ({','.join(["?"]*len(colm))})"
+        query = f"INSERT INTO {table} ({','.join(colm)}) VALUES ({','.join(['?']*len(colm))})"
         cursor.execute(query, val)
         newId = cursor.lastrowid
         conn.commit()
@@ -122,7 +122,8 @@ def read(table:str, ids:list[int] | None, colm:list[str]) -> list:
     conn = sqlite3.connect(databaseName)
     cursor = conn.cursor()
 
-    query = f"SELECT id, {','.join(colm)} FROM {table}"
+    colm = ["id"]+colm
+    query = f"SELECT {','.join(colm)} FROM {table}"
     if ids is not None:
         query += f" WHERE id in ({','.join(find)})" # id jak narazie zostaje dla table
 
