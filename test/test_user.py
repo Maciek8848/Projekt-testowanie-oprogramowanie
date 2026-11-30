@@ -9,17 +9,29 @@ def setup():
     db.remove()
     print("Cleanup")
 
-@pytest.mark.parametrize(
-    "a, b, expected",
-    [
-        (2, 3, 5),
-        (10, 5, 15),
-        (-1, 1, 0),
-        (0, 0, 0),
-    ]
-)
-def test_create(a,b, expected):
-    assert 1 == 1
+def test_create():
+    db.user.create("jan", "123")
+    result = db.user.read()
+
+    assert len(result) == 1
+    assert result[0][1] == "jan"
+
+
+def test_create_empty_login():
+    with pytest.raises(TypeError):
+        db.user.create("", "123")
+
+
+def test_create_empty_password():
+    with pytest.raises(TypeError):
+        db.user.create("jan", "")
+
+
+def test_create_duplicate():
+    db.user.create("jan", "123")
+    result = db.user.create("jan", "456")
+
+    assert result[1] == db.user.statusCode.EXIST
 
 @pytest.mark.parametrize(
     "ids, login, name, exp",

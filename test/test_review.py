@@ -9,17 +9,42 @@ def setup():
     db.remove()
     print("Cleanup")
     
-@pytest.mark.parametrize(
-    "a, b, expected",
-    [
-        (2, 3, 5),
-        (10, 5, 15),
-        (-1, 1, 0),
-        (0, 0, 0),
-    ]
-)
-def test_create(a,b, expected):
-    assert 1 == 1
+def test_create():
+    db.user.create("jan", "123")
+    db.paper.create(1, "Mój papier")
+    db.review.create(1, 1, "Dobra recenzja")
+
+    result = db.review.read()
+
+    assert len(result) == 1
+    assert result[0][1] == "Dobra recenzja"
+
+
+def test_create_wrong_paper():
+    db.user.create("jan", "123")
+
+    result = db.review.create(999, 1, "Recenzja")
+
+    assert result[1] == db.review.statusCode.NOT_EXIST
+
+
+def test_create_wrong_author():
+    db.user.create("jan", "123")
+    db.paper.create(1, "Mój papier")
+
+    result = db.review.create(1, 999, "Recenzja")
+
+    assert result[1] == db.review.statusCode.NOT_EXIST
+
+
+def test_create_multiple():
+    db.user.create("jan", "123")
+    db.paper.create(1, "Mój papier")
+
+    db.review.create(1, 1, "Pierwsza recenzja")
+    db.review.create(1, 1, "Druga recenzja")
+
+    assert len(db.review.read()) == 2
 
 @pytest.mark.parametrize(
     "ids, content, paper_id, autor_id, exp",

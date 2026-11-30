@@ -9,17 +9,35 @@ def setup():
     db.remove()
     print("Cleanup")
 
-@pytest.mark.parametrize(
-    "a, b, expected",
-    [
-        (2, 3, 5),
-        (10, 5, 15),
-        (-1, 1, 0),
-        (0, 0, 0),
-    ]
-)
-def test_create(a,b, expected):
-    assert 1 == 1
+def test_create():
+    db.user.create("jan", "123")
+    db.paper.create(1, "Mój papier")
+
+    result = db.paper.read()
+
+    assert len(result) == 1
+    assert result[0][1] == "Mój papier"
+
+
+def test_create_empty():
+    db.user.create("jan", "123")
+    db.paper.create(1, "")
+
+    assert len(db.paper.read()) == 1
+
+
+def test_create_wrong_author():
+    result = db.paper.create(999, "Mój papier")
+
+    assert result[1] == db.paper.statusCode.NOT_EXIST
+
+
+def test_create_multiple():
+    db.user.create("jan", "123")
+    db.paper.create(1, "Pierwszy")
+    db.paper.create(1, "Drugi")
+
+    assert len(db.paper.read()) == 2
 
 @pytest.mark.parametrize(
     "ids, content, autor_id, exp",
