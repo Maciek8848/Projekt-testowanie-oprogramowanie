@@ -27,8 +27,35 @@ def test_read():
 def test_delete():
     assert 1 == 1
 
-def test_update():
-    assert 1 == 1
+statusCode = db._admin.statusCode
+
+
+@pytest.fixture
+def upd_db():
+    db.user.create("jan", "haslo1")
+    db.user.create("anna", "haslo2")
+    db.paper.create(1, "pierwsza")
+    db.paper.create(1, "druga")
+    db.review.create(1, 2, "dobra")
+    db.review.create(2, 1, "inna")
+    return db.review
+
+
+# read() zwraca: (id, content, id_autor, id_paper)
+@pytest.mark.parametrize("kwargs, expected", [
+    ({"newContent": "nowa"}, ("nowa", 2, 1)),
+    ({"newPaperId": 2}, ("dobra", 2, 2)),
+    ({"newAutorId": 1}, ("dobra", 1, 1)),
+    ({"newContent": "nowa", "newPaperId": 2, "newAutorId": 1}, ("nowa", 1, 2)),
+    ({}, ("dobra", 2, 1)),
+])
+def test_update(upd_db, kwargs, expected):
+    assert upd_db.update(1, **kwargs) == statusCode.SUCCESS
+    assert upd_db.read() == [(1, *expected), (2, "inna", 1, 2)]
+
+
+def test_update_not_existing(upd_db):
+    assert upd_db.update(999, newContent="x") == statusCode.NOT_EXIST
 
 def test_readOf():
     assert 1 == 1
