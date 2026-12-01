@@ -165,5 +165,34 @@ def test_update_invalid(upd_db, field, bad):
     with pytest.raises(TypeError):
         upd_db.update(1, **{field: bad})
 
-def test_verify():
-    assert 1 == 1
+@pytest.mark.parametrize(
+    "login, password, exp1, exp2",
+    [
+        ("a", "pass", True, db.statusCode.SUCCESS),
+        ("a", "pas", False, db.statusCode.SUCCESS),
+        ("b", "pas", False, db.statusCode.NOT_EXIST),
+    ]
+)
+def test_verify(login, password, exp1, exp2):
+    db.user.create("a", "pass")
+    ans1, ans2 = db.user.verify(login, password)
+    assert ans1 == exp1
+    assert ans2 == exp2
+
+@pytest.mark.parametrize(
+    "login, password",
+    [
+        ("", "pass"),
+        ("a", ""),
+        ("a", "   "),
+        ("b", None),
+        (None, None),
+    ]
+)
+def test_verify_error(login, password):
+    try:
+        db.user.verify(login, password)
+        assert False
+    except TypeError:
+        assert True
+
