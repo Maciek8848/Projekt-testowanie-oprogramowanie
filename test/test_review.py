@@ -63,8 +63,8 @@ def test_read(ids, content, paper_id, autor_id, exp):
     db.user.create("b", "b") # 2
     db.paper.create(1, "aa") # 1
     db.paper.create(2, "bb") # 2
-    db.review.create(1,2, "ggg")
-    db.review.create(2,2, "yyy")
+    db.review.create(1,2, "ggg") # 1
+    db.review.create(2,2, "yyy") # 2
     a = db.review.read(ids, content, paper_id, autor_id)
     assert a == exp
 
