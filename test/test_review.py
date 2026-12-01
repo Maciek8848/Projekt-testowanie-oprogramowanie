@@ -70,18 +70,25 @@ def test_read(ids, content, paper_id, autor_id, exp):
     assert a == exp
 
 
+def _create_reviews(*titles):
+    r_ids = []
+    user_id = db.user.create("testuser", "password123")[0]
+    paper_id = db.paper.create(user_id, "paper 1")[0]
+
+    for title in titles:
+        review_id, code = review.create(user_id, paper_id, title)
+        assert code == review.statusCode.SUCCESS
+        r_ids.append(review_id)
+    return r_ids
+
 
 def test_delete_existing_review():
-    user_id = db.user.create("testuser", "password123")[0]
-    paper_id = db.paper.create(user_id, "abc")[0]
-
-    result, code = review.create(user_id, paper_id, "abc")
-    assert code == review.statusCode.SUCCESS
+    review_id = _create_reviews("review 1")[0]
 
     reviews = review.read()
     assert len(reviews) == 1
 
-    result = review.delete(result)
+    result = review.delete(review_id)
 
     assert result == review.statusCode.SUCCESS
     assert review.read() == []
@@ -94,12 +101,7 @@ def test_delete_non_existing_review():
 
 
 def test_delete_one_of_multiple_reviews():
-    user_id = db.user.create("testuser", "password123")[0]
-    paper_id = db.paper.create(user_id, "abc")[0]
-
-    review.create(user_id, paper_id, "abc")
-    review.create(user_id, paper_id, "def")
-    review.create(user_id, paper_id, "ghi")
+    _create_reviews("review 1", "review 2", "review 3")
 
     reviews_before = review.read()
     assert len(reviews_before) == 3
@@ -115,25 +117,17 @@ def test_delete_one_of_multiple_reviews():
 
 
 def test_delete_same_review_twice():
-    user_id = db.user.create("testuser", "password123")[0]
-    paper_id = db.paper.create(user_id, "abc")[0]
+    review_id = _create_reviews("review 1")[0]
 
-    result, code = review.create(user_id, paper_id, "abc")
-    assert code == review.statusCode.SUCCESS
-
-    first_result = review.delete(result)
-    second_result = review.delete(result)
+    first_result = review.delete(review_id)
+    second_result = review.delete(review_id)
 
     assert first_result == review.statusCode.SUCCESS
     assert second_result == review.statusCode.NOT_EXIST
 
 
 def test_delete_preserves_other_reviews():
-    user_id = db.user.create("testuser", "password123")[0]
-    paper_id = db.paper.create(user_id, "abc")[0]
-
-    review.create(user_id, paper_id, "abc")
-    review.create(user_id, paper_id, "def")
+    _create_reviews("review 1", "review 2")
 
     result = review.delete(1)
 
@@ -142,7 +136,7 @@ def test_delete_preserves_other_reviews():
     remaining_reviews = review.read()
 
     assert len(remaining_reviews) == 1
-    assert remaining_reviews[0][1] == "def"
+    assert remaining_reviews[0][1] == "review 2"
 
 
 @pytest.fixture

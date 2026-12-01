@@ -60,7 +60,6 @@ def test_delete_existing_user():
     assert len(users) == 1
 
     user_id = users[0][0]
-
     result = user.delete(user_id)
 
     assert result == user.statusCode.SUCCESS
@@ -82,7 +81,6 @@ def test_delete_one_of_multiple_users():
     assert len(users_before) == 3
 
     user_id = users_before[1][0]
-
     result = user.delete(user_id)
 
     assert result == user.statusCode.SUCCESS

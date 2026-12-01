@@ -58,17 +58,24 @@ def test_read(ids, content, autor_id, exp):
     assert a == exp
 
 
-def test_delete_existing_paper():
+def _create_papers(*titles):
+    p_ids = []
     user_id = db.user.create("testuser", "password123")[0]
 
-    result, code = paper.create(user_id, "abc")
-    assert code == paper.statusCode.SUCCESS
+    for title in titles:
+        paper_id, code = paper.create(user_id, title)
+        assert code == paper.statusCode.SUCCESS
+        p_ids.append(paper_id)
+    return p_ids
+
+
+def test_delete_existing_paper():
+    _create_papers("paper1")
 
     papers = paper.read()
     assert len(papers) == 1
 
     paper_id = papers[0][0]
-
     result = paper.delete(paper_id)
 
     assert result == paper.statusCode.SUCCESS
@@ -82,17 +89,12 @@ def test_delete_non_existing_paper():
 
 
 def test_delete_one_of_multiple_papers():
-    user_id = db.user.create("testuser", "password123")[0]
-
-    paper.create(user_id, "abc")
-    paper.create(user_id, "def")
-    paper.create(user_id, "ghi")
+    _create_papers("paper1", "paper2", "paper3")
 
     papers_before = paper.read()
     assert len(papers_before) == 3
 
     paper_id = papers_before[1][0]
-
     result = paper.delete(paper_id)
 
     assert result == paper.statusCode.SUCCESS
@@ -104,13 +106,10 @@ def test_delete_one_of_multiple_papers():
 
 
 def test_delete_same_paper_twice():
-    user_id = db.user.create("testuser", "password123")[0]
+    paper_id = _create_papers("paper1")[0]
 
-    result, code = paper.create(user_id, "abc")
-    assert code == paper.statusCode.SUCCESS
-
-    first_result = paper.delete(result)
-    second_result = paper.delete(result)
+    first_result = paper.delete(paper_id)
+    second_result = paper.delete(paper_id)
 
     assert first_result == paper.statusCode.SUCCESS
     assert second_result == paper.statusCode.NOT_EXIST
@@ -118,10 +117,7 @@ def test_delete_same_paper_twice():
 
 # (usunięcie paper nie usuwa pozostałych)
 def test_delete_preserves_other_papers():
-    user_id = db.user.create("testuser", "password123")[0]
-
-    paper.create(user_id, "abc")
-    paper.create(user_id, "def")
+    _create_papers("paper1", "paper2")
 
     papers = paper.read()
     first_id = papers[0][0]
