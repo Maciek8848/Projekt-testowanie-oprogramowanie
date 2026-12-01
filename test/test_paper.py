@@ -165,6 +165,20 @@ def test_update(upd_db, kwargs, expected):
 def test_update_not_existing(upd_db):
     assert upd_db.paper.update(999, newContent="x") == statusCode.NOT_EXIST
 
-
-def test_readOf():
-    assert 1 == 1
+@pytest.mark.parametrize(
+    "autor_id, exp",
+    [
+        (None, [1,2,3]),
+        (1, [1,2]),
+        (2, [3]),
+        (3, []),
+    ]
+)
+def test_readOf(autor_id, exp):
+    db.user.create("a", "a")
+    db.user.create("b", "b")
+    db.paper.create(1, "cc")
+    db.paper.create(1, "ee")
+    db.paper.create(2, "dd")
+    res = db.paper.readOf(autor_id)
+    assert res == exp

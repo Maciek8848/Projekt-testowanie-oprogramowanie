@@ -50,4 +50,4 @@ def readOf(paper_id:int|None=None, autor_id:int|None=None):
         val.append(paper_id)
     if len(where): where = " AND ".join(where)
     else: where = '1'
-    return _admin.readId("paper", where, val)
+    return _admin.readId("review", where, val)

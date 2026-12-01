@@ -40,4 +40,4 @@ def readOf(autor_id:int|None=None) -> list[int]:
     if not autor_id is None: 
         where="id_autor=?"
         val = [autor_id]
-    return _admin.readId("paper", "id_autor=?", val)
+    return _admin.readId("paper", where, val)
