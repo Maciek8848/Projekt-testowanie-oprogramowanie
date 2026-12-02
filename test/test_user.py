@@ -104,7 +104,6 @@ def test_delete_same_user_twice():
     assert second_result == user.statusCode.NOT_EXIST
 
 
-# (usunięcie użytkownika nie usuwa pozostałych)
 def test_delete_preserves_other_users():
     user.create("user1", "password1")
     user.create("user2", "password2")

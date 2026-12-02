@@ -115,7 +115,6 @@ def test_delete_same_paper_twice():
     assert second_result == paper.statusCode.NOT_EXIST
 
 
-# (usunięcie paper nie usuwa pozostałych)
 def test_delete_preserves_other_papers():
     _create_papers("paper1", "paper2")
 
