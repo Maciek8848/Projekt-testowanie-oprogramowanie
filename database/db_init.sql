@@ -11,6 +11,8 @@ CREATE TABLE paper (
     id       INTEGER PRIMARY KEY,
     content  TEXT,
     id_autor INTEGER,
+    status   TEXT DEFAULT 'pending',
+    CHECK (status IN ('pending', 'approved', 'rejected')),
     FOREIGN KEY(id_autor) REFERENCES user(id)
 );
 
