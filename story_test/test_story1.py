@@ -71,9 +71,12 @@ def createRevies(userId, paperId):
     db.review.create(paperId, userId, "revie1")
     db.review.create(paperId, userId, "revie2")
 
-@when("autor pobierze recenzje", target_fixture="paperId")
-def sprawdzRecenzje(paperId):
-    revie = src.uzystaj_recenzje(paperId)
-    assert len(revie) == 2
-    assert "revie1" in revie
-    assert "revie2" in revie
+@when("autor pobierze recenzje", target_fixture="revieList")
+def pobierzRecenzje(paperId):
+    return src.uzystaj_recenzje(paperId)
+
+@then("recenzje są mozlie do odczytania")
+def sprawdzRecenzje(revieList):
+    assert len(revieList) == 2
+    assert "revie1" in revieList
+    assert "revie2" in revieList
