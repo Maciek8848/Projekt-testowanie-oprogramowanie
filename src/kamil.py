@@ -24,11 +24,11 @@ def zakoncz_recenzje(recenzentId:int, reviewId:int):
     l = db.review.read([reviewId], content=False, paper_id=False)
     if not l: raise Exception("nie ma recenzji")
     if l[0][1] != recenzentId: raise Exception("to nie jest twoja recenzja")
-    code = db.review.update(reviewId, newFinished=True)
+    code = db.review.update(reviewId, newStatus='finished')
     if code != db.statusCode.SUCCESS: raise Exception("nie udało się zakończyć recenzji")
 
 def czy_recenzja_zakonczona(reviewId:int) -> bool:
-    l = db.review.read([reviewId], content=False, paper_id=False, autor_id=False, finished=True)
+    l = db.review.read([reviewId], content=False, paper_id=False, autor_id=False, status=False)
     if not l: raise Exception("nie ma recenzji")
     return bool(l[0][1])
 
@@ -40,7 +40,7 @@ def podejmij_decyzje(paperId:int, akceptuj:bool):
 
     reviewIds = db.review.readOf(paper_id=paperId)
     if not reviewIds: raise Exception("czasopismo nie ma recenzji")
-    reviews = db.review.read(reviewIds, content=False, paper_id=False, autor_id=False, finished=True)
+    reviews = db.review.read(reviewIds, content=False, paper_id=False, autor_id=False, status=False)
     if not all(r[1] for r in reviews): raise Exception("nie wszystkie recenzje są zakończone")
 
     code = db.paper.update(paperId, newStatus="approved" if akceptuj else "rejected")

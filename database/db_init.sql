@@ -21,8 +21,8 @@ CREATE TABLE review (
     content  TEXT,
     id_autor INTEGER,
     id_paper INTEGER,
-    finished INTEGER DEFAULT 0,
-    CHECK (finished IN (0, 1)),
+    status TEXT DEFAULT 'requested',
+    CHECK (status IN ('requested', 'rejected', 'in_progress', 'finished', 'outdated')),
     FOREIGN KEY(id_autor) REFERENCES user(id),
     FOREIGN KEY(id_paper) REFERENCES paper(id)
 );

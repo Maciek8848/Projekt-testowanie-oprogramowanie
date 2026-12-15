@@ -15,15 +15,15 @@ Jako autor chcę usunąć moje czasopismo.
 Jako użytkownik chcę widzieć czasopisma innych osób.
 Jako użytkownik chcę widzieć recenzje czasopism innych osób.
 
+Jako redaktor chcę przypisać recenzentów do zgłoszonego czasopisma.
+Jako recenzent chcę zobaczyć czasopisma do których recenzji zostałem zaproszony.
 Jako recenzent chcę zaakceptować lub odrzucić zaproszenie do recenzji.
-Jako recenzent chcę napisać recenzję czasopismo.
-Jako recenzent chcę widzieć czasopisma, do których zostałem przydzielony.
+Jako recenzent chcę widzieć czasopisma, do których jestem przydzielony.
 Jako recenzent chcę edytować moją recenzję.
 Jako recenzent chcę usunąć moją recenzję.
 
 Jako recenzent chcę widzieć szczegóły zgłoszonego czasopisma.
 Jako recenzent chcę oznaczyć recenzję jako zakończoną, aby redakcja wiedziała, że moja ocena jest gotowa.
-Jako redaktor chcę przypisać recenzentów do zgłoszonego czasopisma.
 Jako redaktor chcę podjąć decyzję o akceptacji lub odrzuceniu czasopisma na podstawie recenzji.
 Jako redaktor chcę zmienić status czasopisma na opublikowane.
 
