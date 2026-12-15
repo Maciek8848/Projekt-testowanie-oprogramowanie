@@ -3,11 +3,11 @@ Zgłoszenie pisma przez autora -> przydzielanie recenzentów -> recenzje -> popr
 
 Opowiadania:
 
-Jako autor chcę zgłosić czasopismo.
-Jako autor chcę widzieć aktualny status mojego czasopisma, aby wiedzieć, na jakim etapie procesu recenzowania się znajduje.
-Jako autor chcę edytować moje czasopismo.
-Jako autor chcę wycofać zgłoszone czasopismo, aby zrezygnować z procesu recenzowania.
-Jako autor chcę zobaczyć recenzje mojego czasopisma.
+1. Jako autor chcę zgłosić czasopismo.
+2. Jako autor chcę widzieć aktualny status mojego czasopisma, aby wiedzieć, na jakim etapie procesu recenzowania się znajduje.
+3. Jako autor chcę edytować moje czasopismo.
+4. Jako autor chcę wycofać zgłoszone czasopismo, aby zrezygnować z procesu recenzowania.
+5. Jako autor chcę zobaczyć recenzje mojego czasopisma.
 
 Jako autor chcę zobaczyć recenzentów mojego czasopisma.
 Jako autor chcę poprawić czasopismo na podstawie otrzymanych recenzji, aby zwiększyć szansę na jego akceptację.
