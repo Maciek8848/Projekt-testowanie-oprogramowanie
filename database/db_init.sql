@@ -12,7 +12,7 @@ CREATE TABLE paper (
     content  TEXT,
     id_autor INTEGER,
     status   TEXT DEFAULT 'pending',
-    CHECK (status IN ('pending', 'approved', 'rejected')),
+    CHECK (status IN ('pending', 'approved', 'rejected', 'published')),
     FOREIGN KEY(id_autor) REFERENCES user(id)
 );
 
@@ -21,6 +21,8 @@ CREATE TABLE review (
     content  TEXT,
     id_autor INTEGER,
     id_paper INTEGER,
+    finished INTEGER DEFAULT 0,
+    CHECK (finished IN (0, 1)),
     FOREIGN KEY(id_autor) REFERENCES user(id),
     FOREIGN KEY(id_paper) REFERENCES paper(id)
 );

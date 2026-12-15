@@ -9,17 +9,18 @@ def create(paper_id:int, autor_id:int, content:str) -> tuple[int, statusCode]:
         [paper_id,autor_id, content]
     )
 
-def read(ids:list[int]|None=None, content:bool=True, paper_id:bool=True, autor_id:bool=True) -> list:
+def read(ids:list[int]|None=None, content:bool=True, paper_id:bool=True, autor_id:bool=True, finished:bool=False) -> list:
     colm=[]
     if(content): colm.append("content")
     if(paper_id): colm.append("id_paper")
     if(autor_id): colm.append("id_autor")
+    if(finished): colm.append("finished")
     return _admin.read("review", ids, colm)
 
 def delete(id:int) -> statusCode:
     return _admin.delete("review", id)
 
-def update(id:int, newContent:str=None, newPaperId:int=None, newAutorId:int=None) -> statusCode:
+def update(id:int, newContent:str=None, newPaperId:int=None, newAutorId:int=None, newFinished:bool=None) -> statusCode:
     updates = []
     values = []
 
@@ -34,6 +35,10 @@ def update(id:int, newContent:str=None, newPaperId:int=None, newAutorId:int=None
     if newPaperId is not None:
             updates.append("id_paper = ?")
             values.append(newPaperId)
+
+    if newFinished is not None:
+        updates.append("finished = ?")
+        values.append(1 if newFinished else 0)
 
     if len(values) == 0: return statusCode.SUCCESS
 
