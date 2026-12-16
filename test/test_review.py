@@ -63,7 +63,7 @@ def test_read(ids, content, paper_id, autor_id, exp):
     db.paper.create(2, "bb") # 2
     db.review.create(1,2, "ggg") # 1
     db.review.create(2,2, "yyy") # 2
-    a = db.review.read(ids, content, paper_id, autor_id)
+    a = db.review.read(ids, content, paper_id, autor_id, status=False)
     assert a == exp
 
 
@@ -151,7 +151,7 @@ def upd_db():
 ])
 def test_update(upd_db, kwargs, expected):
     assert upd_db.update(1, **kwargs) == statusCode.SUCCESS
-    assert upd_db.read() == [(1, *expected), (2, "inna", 2, 1)]
+    assert upd_db.read(status=False) == [(1, *expected), (2, "inna", 2, 1)]
 
 def test_update_not_existing(upd_db):
     assert upd_db.update(999, newContent="x") == statusCode.NOT_EXIST

@@ -54,7 +54,7 @@ def test_read(ids, content, autor_id, exp):
     db.user.create("b", "b")
     db.paper.create(1, "cc")
     db.paper.create(2, "dd")
-    a = db.paper.read(ids, content, autor_id)
+    a = db.paper.read(ids, content, autor_id, status=False)
     assert a == exp
 
 
@@ -144,7 +144,8 @@ def upd_db():
     return db
 
 
-@pytest.mark.parametrize("kwargs, expected", [
+@pytest.mark.parametrize(
+    "kwargs, expected", [
     ({"newContent": "nowa"}, ("nowa", 1)),
     ({"newAutorId": 2}, ("pierwsza", 2)),
     ({"newContent": "nowa", "newAutorId": 2}, ("nowa", 2)),
@@ -153,7 +154,7 @@ def upd_db():
 def test_update(upd_db, kwargs, expected):
     users = upd_db.user.read()
     assert upd_db.paper.update(1, **kwargs) == statusCode.SUCCESS
-    assert upd_db.paper.read() == [(1, *expected), (2, "druga", 1)]
+    assert upd_db.paper.read(status=False) == [(1, *expected), (2, "druga", 1)]
     assert upd_db.user.read() == users
 
 
